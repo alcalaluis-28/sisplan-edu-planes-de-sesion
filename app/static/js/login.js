@@ -1,0 +1,8 @@
+ 'use strict';
+const user=document.getElementById('usuario'),password=document.getElementById('clave'),toggle=document.getElementById('togglePassword');
+toggle.onclick=()=>{const show=password.type==='password';password.type=show?'text':'password';toggle.textContent=show?'Ocultar':'Mostrar';toggle.setAttribute('aria-pressed',String(show));toggle.setAttribute('aria-label',show?'Ocultar contraseña':'Mostrar contraseña');};
+document.getElementById('form-login').noValidate=true;
+document.getElementById('form-login').onsubmit=async event=>{event.preventDefault();const alert=document.getElementById('alerta'),button=document.getElementById('loginSubmit');alert.hidden=true;button.disabled=true;button.textContent='Ingresando…';
+try{if(!user.value.trim()||!password.value)throw new Error('Completa tu usuario y contraseña.');const response=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usuario:user.value.trim(),clave:password.value})});const data=await response.json();if(!response.ok)throw new Error(data.error||'No se pudo ingresar.');localStorage.setItem('sisplan_token',data.token);localStorage.setItem('sisplan_rol',data.rol);localStorage.setItem('sisplan_nombre',data.nombres+' '+data.apellidos);localStorage.setItem('sisplan_cambio_obligatorio',data.requiere_cambio?'1':'0');location.href='/'+data.rol+'/inicio';}
+catch(error){alert.textContent=error.message==='Failed to fetch'?'No se pudo conectar con el servidor. Vuelve a intentarlo.':error.message;alert.hidden=false;SisplanDialogs.toast(alert.textContent,true);}
+finally{button.disabled=false;button.textContent='Ingresar';}};

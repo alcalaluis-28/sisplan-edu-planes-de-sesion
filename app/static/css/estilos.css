@@ -1,0 +1,257 @@
+:root {
+  --azul-oscuro: #12305c;
+  --azul: #1a3d7c;
+  --azul-claro: #eef2fa;
+  --dorado: #e0a92e;
+  --gris-texto: #5b6472;
+  --borde: #e2e6ee;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f4f6fb;
+  color: #263043;
+}
+
+/* ---------- Login ---------- */
+.pantalla-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--azul-oscuro), var(--azul) 60%, #2c5aa8);
+  padding: 24px;
+}
+
+.tarjeta-login {
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 45px rgba(10, 25, 60, 0.35);
+  text-align: center;
+}
+
+.tarjeta-login img {
+  width: 84px;
+  margin-bottom: 12px;
+}
+
+.tarjeta-login h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+  margin-bottom: 2px;
+}
+
+.tarjeta-login .subtitulo {
+  color: var(--gris-texto);
+  font-size: 0.92rem;
+  margin-bottom: 22px;
+}
+
+.usuarios-prueba {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.usuarios-prueba .chip {
+  flex: 1;
+  background: var(--azul-claro);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid var(--borde);
+  transition: background 0.15s;
+}
+
+.usuarios-prueba .chip:hover {
+  background: #e3eafc;
+}
+
+.usuarios-prueba .chip strong {
+  display: block;
+  color: var(--azul-oscuro);
+  font-size: 0.82rem;
+}
+
+/* ---------- Layout con menú lateral ---------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--azul-oscuro);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+}
+
+.sidebar .marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 18px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 14px;
+}
+
+.sidebar .marca img {
+  width: 34px;
+}
+
+.sidebar .marca span {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+  cursor: pointer;
+}
+
+.sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.sidebar nav a.activo {
+  background: var(--dorado);
+  color: var(--azul-oscuro);
+  font-weight: 600;
+}
+
+.sidebar .pie-sidebar {
+  margin-top: auto;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 10px 6px 0 6px;
+}
+
+.contenido-principal {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--borde);
+  padding: 14px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+  margin: 0;
+}
+
+.topbar .lema {
+  font-size: 0.78rem;
+  color: var(--gris-texto);
+}
+
+.contenedor-seccion {
+  padding: 22px 26px 40px 26px;
+}
+
+.seccion-vista {
+  display: none;
+}
+
+.seccion-vista.activa {
+  display: block;
+}
+
+/* ---------- Tarjetas de resumen ---------- */
+.tarjeta-stat {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tarjeta-stat .icono {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.tarjeta-stat .valor {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tarjeta-stat .etiqueta {
+  font-size: 0.78rem;
+  color: var(--gris-texto);
+}
+
+.icono-total { background: #e3eafc; color: var(--azul); }
+.icono-pendiente { background: #fdf1da; color: #b9791a; }
+.icono-observada { background: #fbe3e3; color: #c23b3b; }
+.icono-aprobada { background: #e1f4e7; color: #2c8a4b; }
+
+/* ---------- Resto ---------- */
+.card {
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+.card-header {
+  font-weight: 600;
+  background: #fff;
+  border-bottom: 1px solid var(--borde);
+}
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+.badge-estado {
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+.donut-envoltura {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.donut-leyenda span.punto {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
