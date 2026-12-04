@@ -1,0 +1,45 @@
+{
+  "version": "piloto-1",
+  "piloto": {"anio": 2026, "grado": "4", "area": "Ciencia y Tecnología"},
+  "estado": "PROVISIONAL_NO_OFICIAL",
+  "advertencia": "Textos de ejemplo y de elaboración provisional. Deben ser revisados por un docente antes del uso institucional y reemplazados cuando llegue el catálogo real.",
+  "fuentes": [
+    "Doc para SISPLAN_EDU/Sesion/Llenado-SESION C.T BENEFICIOS DEL PLATANO.docx"
+  ],
+  "items": [
+    {
+      "id": "ct-4-ejemplo-01",
+      "grado": "4",
+      "area": "Ciencia y Tecnología",
+      "procedencia": "transcrito_y_normalizado_del_ejemplo_del_platano",
+      "competencia": "Indaga  mediante método científico para construir conocimientos",
+      "capacidades": [
+        "Problematiza situaciones para hacer indagación: plantear preguntas sobre hechos y fenómenos naturales; interpretar situaciones y formular hipótesis.",
+        "Diseña estrategias para hacer indagación: proponer actividades que permitan construir un procedimiento; seleccionar materiales, instrumentos e información para comprobar o refutar las hipótesis.",
+        "Genera y registra datos e información: obtener, organizar y registrar datos fiables en función de las variables, utilizando instrumentos y diversas técnicas que permitan comprobar o refutar las hipótesis.",
+        "Analiza datos e información: interpretar los datos obtenidos en la indagación, contrastarlos con las hipótesis e información relacionada al problema para elaborar conclusiones que comprueban o refuten la hipótesis.",
+        "Evalúa y comunica el proceso y resultados de su indagación: identificar y dar a conocer las dificultades técnicas y los conocimientos logrados para cuestionar el grado de veracidad."
+      ],
+      "desempenos": [
+        "Hace preguntas sobre hechos, fenómenos u objetos naturales o tecnológicos que explora. Elabora una posible explicación como respuesta, donde establece una relación entre los hechos y los factores que producen los cambios.",
+        "Propone un plan donde describe las acciones y los procedimientos que utilizará para recoger información acerca de los factores relacionados al problema en su indagación. Selecciona materiales, instrumentos y fuentes de información científica que le permiten comprobar la respuesta."
+      ]
+    },
+    {
+      "id": "ct-4-provisional-02",
+      "grado": "4",
+      "area": "Ciencia y Tecnología",
+      "procedencia": "redaccion_provisional_para_piloto",
+      "competencia": "Explora hábitos de alimentación de su entorno y comunica lo aprendido",
+      "capacidades": [
+        "Plantea preguntas sencillas sobre alimentos cotidianos y sus posibles beneficios.",
+        "Organiza información procedente de observaciones y materiales proporcionados por el docente.",
+        "Comunica conclusiones mediante dibujos, frases o una exposición breve."
+      ],
+      "desempenos": [
+        "Describe características observables de los alimentos estudiados y registra información relevante para responder una pregunta de clase.",
+        "Explica con sus propias palabras una conclusión y reconoce qué información utilizó para elaborarla."
+      ]
+    }
+  ]
+}
