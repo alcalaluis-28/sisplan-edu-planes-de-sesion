@@ -1,0 +1,70 @@
+services:
+  backend:
+    build: .
+    command: ["sh", "-c", "python db/migrate_p1.py && python db/migrate_p2.py && python db/migrate_p3.py && python db/migrate_p4.py && python db/migrate_p5.py && python db/migrate_p6.py && python db/migrate_p7.py && python db/migrate_p8.py && python run.py"]
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    ports:
+      - "127.0.0.1:${APP_PORT:-5055}:5000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Ejecute python3 scripts/configurar_entorno.py}
+      HOME: /tmp
+      SOFFICE_BIN: /usr/bin/soffice
+      FLASK_DEBUG: "false"
+      AI_ENABLED: ${AI_ENABLED:-false}
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      AI_MODEL: ${AI_MODEL:-gemini-3.5-flash-lite}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_DAILY_LIMIT_PER_USER: ${AI_DAILY_LIMIT_PER_USER:-20}
+      AI_MONTHLY_LIMIT_PER_USER: ${AI_MONTHLY_LIMIT_PER_USER:-${AI_MONTHLY_LIMIT:-300}}
+      AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-45}
+      AI_MAX_OUTPUT_TOKENS: ${AI_MAX_OUTPUT_TOKENS:-5000}
+      MYSQL_HOST: mysql
+      MYSQL_USER: sisplan_app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Falta MYSQL_PASSWORD en .env}
+      MYSQL_DATABASE: sisplan_edu
+      MONGO_URI: mongodb://mongo:27017/
+      MONGO_DATABASE: sisplan_edu_nosql
+    volumes:
+      - .:/app
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=12)"]
+      interval: 15s
+      timeout: 15s
+      retries: 5
+      start_period: 20s
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Falta MYSQL_ROOT_PASSWORD en .env}
+      MYSQL_DATABASE: sisplan_edu
+      MYSQL_USER: sisplan_app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Falta MYSQL_PASSWORD en .env}
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u sisplan_app sisplan_edu -e 'SELECT 1 FROM credenciales LIMIT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 210s
+    volumes:
+      - ./db/init_mysql.sql:/docker-entrypoint-initdb.d/init_mysql.sql
+      - mysql_data:/var/lib/mysql
+
+  mongo:
+    image: mongo:7.0
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "if (db.adminCommand({ping: 1}).ok !== 1) quit(1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mysql_data:
+  mongo_data:
