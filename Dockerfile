@@ -14,4 +14,4 @@ RUN mkdir -p /usr/local/share/fonts/sisplan && cp app/static/fonts/*.ttf /usr/lo
 
 EXPOSE 5000
 
-CMD ["python", "run.py"]
+CMD ["sh", "-c", "if [ -n \"$RAILWAY_ENVIRONMENT_ID\" ]; then exec python scripts/iniciar_railway.py; fi; exec python run.py"]
