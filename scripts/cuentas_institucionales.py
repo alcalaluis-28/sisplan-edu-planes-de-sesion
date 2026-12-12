@@ -10,7 +10,7 @@ from app.db_mysql import init_mysql,get_conn
 from app.director_signature import PRIVATE,IMAGE,CONFIG
 from app.private_storage import private_directory, private_output
 
-ROOT=Path(__file__).resolve().parents[1]
+from app.school import PADRON
 ROSTER = []
 DIRECTOR = {}
 
@@ -149,7 +149,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     app=Flask(__name__);app.config.from_object(Config);init_mysql(app)
     try:
-        ROSTER = json.loads((ROOT / 'data/padron_primaria_2026.json').read_text(encoding='utf-8'))['docentes']
+        ROSTER = json.loads(PADRON.read_text(encoding='utf-8'))['docentes']
         DIRECTOR = director_identity()
         if args.command=='preparar':prepare(args.aplicar)
         elif args.command=='listar':list_accounts()

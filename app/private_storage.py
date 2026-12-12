@@ -9,6 +9,7 @@ from pathlib import Path
 from werkzeug.exceptions import ServiceUnavailable
 
 log = logging.getLogger(__name__)
+STATE_ROOT = Path(os.environ.get("SISPLAN_STATE_DIR") or Path(__file__).resolve().parents[1])
 
 
 def protect_permissions(path, mode):

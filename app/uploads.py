@@ -7,7 +7,9 @@ from pathlib import Path
 from PIL import Image, ImageOps, UnidentifiedImageError
 from .private_storage import private_directory, private_output, protect_permissions
 
-CARPETA = Path(__file__).resolve().parents[1] / "uploads" / "sesiones"
+from .private_storage import STATE_ROOT
+
+CARPETA = STATE_ROOT / "uploads" / "sesiones"
 LEGADO = Path(__file__).resolve().parent / "static" / "uploads" / "sesiones"
 NOMBRE_VALIDO = re.compile(r"^[0-9a-f]{24}_[0-9a-f]{8}\.(?:png|jpg|jpeg)$")
 MAX_BYTES_IMAGEN = 2 * 1024 * 1024

@@ -1,9 +1,9 @@
 """Vínculo privado de firma institucional con la identidad de Dirección."""
 import hashlib,json
-from pathlib import Path
+from .private_storage import STATE_ROOT
 from werkzeug.exceptions import Conflict
 
-PRIVATE=Path(__file__).resolve().parents[1]/'private'
+PRIVATE=STATE_ROOT/'private'
 IMAGE=PRIVATE/'firma_director.png'
 CONFIG=PRIVATE/'director_config.json'
 

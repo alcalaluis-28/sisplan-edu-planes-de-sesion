@@ -12,10 +12,11 @@ from app.config import Config
 from app.db_mysql import init_mysql, get_conn
 from app.private_storage import private_directory, private_output
 from app.teacher_signature import DIRECTORY, REGISTRY, _registry
+from app.school import PADRON
 
 
 def register(source):
-    roster = json.loads((Path(__file__).resolve().parents[1] / 'data/padron_primaria_2026.json').read_text())['docentes']
+    roster = json.loads(PADRON.read_text())['docentes']
     known = {entry['usuario']: entry for entry in roster}
     files = sorted(source.iterdir())
     if any(not f.is_file() or f.suffix.lower() not in ('.png', '.jpg', '.jpeg') or f.stem not in known for f in files):

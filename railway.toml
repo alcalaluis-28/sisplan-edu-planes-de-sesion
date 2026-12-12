@@ -1,0 +1,4 @@
+[deploy]
+startCommand = "python scripts/iniciar_railway.py"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 180

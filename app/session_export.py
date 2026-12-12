@@ -5,6 +5,7 @@ from PIL import Image
 from werkzeug.exceptions import ServiceUnavailable
 from .rich_content import blocks_for
 from .uploads import ruta_imagen
+from .director_signature import IMAGE as DIRECTOR_IMAGE
 
 ROOT=Path(__file__).resolve().parents[1]
 TEMPLATE_VERSION='sisplan-carta-5.2'
@@ -220,7 +221,7 @@ def word(row):
     approval=c.get('aprobacion') if row['estado']=='Aprobada' else None
     signature=table([width/2,width/2],borders=False);cells=addrow(signature)
     if approval and approval.get('tipo')=='real':
-        cells[0].paragraphs[0].add_run().add_picture(str(ROOT/'private/firma_director.png'),width=Cm(5.0))
+        cells[0].paragraphs[0].add_run().add_picture(str(DIRECTOR_IMAGE),width=Cm(5.0))
     else:
         cells[0].paragraphs[0].paragraph_format.space_before=Cm(1.3)
     from .teacher_signature import for_document,path_for

@@ -5,9 +5,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from flask import Flask
 from app.config import Config
 from app.db_mysql import init_mysql,get_conn
+from app.school import PADRON
 parser=argparse.ArgumentParser();parser.add_argument('--aplicar',action='store_true');args=parser.parse_args()
 app=Flask(__name__);app.config.from_object(Config);init_mysql(app)
-data=json.loads((Path(__file__).resolve().parents[1]/'data/padron_primaria_2026.json').read_text(encoding='utf-8'))
+data=json.loads(PADRON.read_text(encoding='utf-8'))
 c=get_conn();q=c.cursor(dictionary=True)
 try:
     for r in data['docentes']:

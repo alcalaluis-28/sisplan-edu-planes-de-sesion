@@ -2,11 +2,10 @@
 import hashlib
 import json
 import re
-from pathlib import Path
+from .private_storage import STATE_ROOT
 from werkzeug.exceptions import ServiceUnavailable
 
-ROOT = Path(__file__).resolve().parents[1]
-DIRECTORY = ROOT / 'private/firmas_docentes'
+DIRECTORY = STATE_ROOT / 'private/firmas_docentes'
 REGISTRY = DIRECTORY / 'registro.json'
 
 

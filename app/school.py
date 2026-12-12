@@ -1,11 +1,11 @@
 """Catálogo de áreas por sesión y asignaciones anuales verificadas."""
 import json
-from pathlib import Path
+from .private_storage import STATE_ROOT
 
 from werkzeug.exceptions import BadRequest
 AREAS=('Comunicación','Matemática','Ciencia y Tecnología','Personal Social','Educación Religiosa','Arte y Cultura','Educación Física')
 
-PADRON = Path(__file__).resolve().parents[1] / 'data/padron_primaria_2026.json'
+PADRON = STATE_ROOT / 'data/padron_primaria_2026.json'
 
 
 def roster_accounts(cur):

@@ -3,13 +3,15 @@ import datetime as dt
 import hashlib,uuid
 from pathlib import Path
 from werkzeug.exceptions import Conflict,ServiceUnavailable
-from .session_export import word,convert_pdf,TEMPLATE_VERSION,ROOT
+from .session_export import word,convert_pdf,TEMPLATE_VERSION
 from .director_signature import expected_signature,IMAGE
 from .private_storage import private_directory, private_output
 from .time_display import utc_iso
 from .session_identity import content_digest
 
-DIRECTORY=ROOT/'uploads/aprobados'
+from .private_storage import STATE_ROOT
+
+DIRECTORY=STATE_ROOT/'uploads/aprobados'
 
 def approve(row,actor):
     kind=expected_signature(actor)
